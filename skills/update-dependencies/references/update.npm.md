@@ -31,3 +31,6 @@ Wenn folgende Pakete aktalisiert werden, so müssen nachfolgende Schritte ausgef
 ### biome
 - Die Konfigurationsdate wir mit `migrate --write` migriert
 - Verwende `format --write` umd `.ts` , `.html`, `.scss` Dateien zu formattieren
+
+### @azure/msal-browser / @azure/msal-angular
+- Beide Pakete gemeinsam aktualisieren. Bei einem Major-Update von `@azure/msal-browser` die Migrationsanleitungen lesen, siehe [MSAL](msal.md)

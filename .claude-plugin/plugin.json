@@ -1,7 +1,7 @@
 {
   "name": "mairegger",
   "description": "Personal workflow skills: commit messages, dependency updates, WpfAnalyzers sync, Sentry/YouTrack integration, ASP.NET Core config comparison, project version and support overview.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": {
     "name": "Michael Mairegger"
   },
