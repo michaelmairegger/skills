@@ -40,8 +40,9 @@ description: Beschreibt, wie NuGet- und npm-Pakete aktualisiert werden und wie d
 
 ## Empfohlene Reihenfolge
 
-1. Verfügbare .NET-Patchversion prüfen → `version.json`
+1. Verfügbare .NET-Patchversion prüfen → `version.json`. Prüfen, ob das SDK in den gehosteten Images der Build-Pipelines vorinstalliert ist, Workaround ggf. hinzufügen oder entfernen, siehe [.NET-SDK in den Build-Pipelines](references/update.nuget.md#net-sdk-in-den-build-pipelines)
 2. Übrige NuGet-Paketversionen in `src/Directory.Packages.props` aktualisieren, mit `dotnet build` verifizieren.
 3. `esproj` SDK-Version prüfen und ggf. aktualisieren, mit `dotnet build` verifizieren.
 3. npm-Pakete aktualisieren (`npm update` bzw. `ng update` für Angular-Kernpakete), mit `npm run build` verifizieren.
 4. Abschließenden Commit erstellen
+5. Falls `release/vX.0`-Branches existieren: nach Rückfrage den Hauptbranch in jeden Release-Branch mergen, siehe [Release-Branches](references/update.nuget.md#release-branches-bei-mehreren-net-versionen)
