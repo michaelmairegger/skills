@@ -12,13 +12,35 @@ Bei mehreren Tickets:
 (#<ProjectPrefix>-<Nummer1>, #<ProjectPrefix>-<Nummer2>) fixed version <Version>
 ```
 
-In YouTrack prüfen ob das Feld `Behoben in Build` die aktuelle Kalenderwoche im Format `YY.WW` als auswählbare Option enthält. Wenn nicht, soll der Benutzer darauf hingewiesen werden, dass er das Feld in YouTrack anlegen soll. Danach kann die Version in der Commit-Message ergänzt werden. Dazu wird foldender Text in die Commit-Message eingefügt:
+In YouTrack prüfen ob das Feld `Behoben in Build` die aktuelle Kalenderwoche im Format `YY.WW` als auswählbare Option enthält. Wenn nicht, soll der Benutzer darauf hingewiesen werden, dass er das Feld in YouTrack anlegen soll. Danach wird `build <YY.WW>` **am Ende derselben Referenzzeile** angehängt, getrennt durch ein Leerzeichen:
 
 ```
-build <YY.WW>
+#<ProjectPrefix>-<Ticketnummer> fixed <Version> build <YY.WW>
 ```
 
-wenn keine Auswahloptionen bestehen, so wird dieser Schritt übersprungen
+bzw. bei mehreren Tickets:
+
+```
+(#<ProjectPrefix>-<Nummer1>, #<ProjectPrefix>-<Nummer2>) fixed version <Version> build <YY.WW>
+```
+
+Wichtig: `build <YY.WW>` darf **nie in einer eigenen Zeile** und nie nach einer Leerzeile stehen. YouTrack wertet die Referenzzeile als einen einzigen Befehl aus; steht `build` in einer anderen Zeile, wird `Behoben in Build` nicht gesetzt.
+
+Richtig:
+
+```
+#AP-766 fixed 11.0.1 build 26.50
+```
+
+Falsch:
+
+```
+#AP-766 fixed 11.0.1
+
+build 26.50
+```
+
+Wenn keine Auswahloptionen bestehen, so wird `build <YY.WW>` weggelassen.
 
 ## Allgemeine Informationen
 
